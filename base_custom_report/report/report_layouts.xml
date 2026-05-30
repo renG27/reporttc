@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="custom_external_layout">
+        <div class="header">
+            <style type="text/css">
+                .base-report-uniform, .base-report-uniform * {
+                    font-family: Arial, Helvetica, sans-serif !important;
+                    font-size: 14px !important;
+                    line-height: 1.45 !important;
+                }
+                .header-divider {
+                    height: 5px; background: #102e5f; margin: 6px 0 12px 0;
+                }
+            </style>
+            
+            <div class="base-report-uniform">
+                <table style="width:100%;">
+                    <tr style="vertical-align:middle;">
+                        <td style="width:25%;">
+                            <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height:95px;"/>
+                        </td>
+                        <td style="width:40%;">
+                            <div style="font-weight:700;">
+                                <span t-esc="(company.name or '').upper()"/>
+                            </div>
+                            <div><span t-esc="company.street"/></div>
+                            <div>
+                                <span t-esc="company.city"/>
+                                <t t-if="company.zip"> (<span t-esc="company.zip"/>)</t>
+                            </div>
+                        </td>
+                        <td style="width:35%; text-align:right;">
+                            <img t-if="company.iso_logo_1" t-att-src="image_data_uri(company.iso_logo_1)" style="max-height:85px; display:inline-block; margin-left:4px;"/>
+                            <img t-if="company.iso_logo_2" t-att-src="image_data_uri(company.iso_logo_2)" style="max-height:85px; display:inline-block; margin-left:4px;"/>
+                            <img t-if="company.iso_logo_3" t-att-src="image_data_uri(company.iso_logo_3)" style="max-height:85px; display:inline-block; margin-left:4px;"/>
+                        </td>
+                    </tr>
+                </table>
+                <div class="header-divider"/>
+            </div>
+        </div>
+
+        <div class="article base-report-uniform" t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id" t-att-data-oe-lang="o and o.env.context.get('lang')">
+            <t t-out="0"/>
+        </div>
+
+        <div class="footer base-report-uniform">
+            <div style="border-top: 2px solid #102e5f; padding-top: 5px; text-align: center; font-size: 11px;">
+                Page <span class="page"/> of <span class="topage"/>
+            </div>
+        </div>
+    </template>
+</odoo>
